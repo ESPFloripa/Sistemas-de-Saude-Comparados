@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> <!-- Corrigido de UTF-M para UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Saúde Comparados</title>
+    <!-- Carregando o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fonte personalizada (Inter) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo para um ícone de globo simples */
+        .globe-icon {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e0e7ff; /* indigo-100 */
+            color: #3730a3; /* indigo-800 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1;
+        }
+        /* Efeito de seta no hover */
+        .card-link span {
+            transform: translateX(5px);
+        }
+
+        /* Estilos do Card com Bandeira */
+        .card-link {
+            position: relative; /* Necessário para a sobreposição */
+            background-size: cover;
+            background-position: center;
+            overflow: hidden; /* Garante que a sobreposição respeite as bordas arredondadas */
+            min-height: 160px; /* Garante uma altura mínima para a bandeira aparecer */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Alinha o texto na parte inferior */
+        }
+        /* Sobreposição escura para legibilidade */
+        .card-link::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5); /* Sobreposição de 50% de preto */
+            transition: background-color 0.3s ease;
+            z-index: 1;
+        }
+        .card-link:hover::before {
+            background-color: rgba(0, 0, 0, 0.65); /* Escurece um pouco no hover */
+        }
+        /* Conteúdo do card (texto) */
+        .card-content {
+            position: relative;
+            z-index: 2; /* Coloca o texto acima da sobreposição */
+        }
+
+        /* NOVOS ESTILOS PARA O HEADER */
+        .banner-header {
+            position: relative; /* Necessário para a sobreposição */
+            background-size: cover;
+            background-position: center;
+            overflow: hidden; /* Garante que a sobreposição respeite as bordas arredondadas */
+        }
+        .banner-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.45); /* Sobreposição de 45% de preto */
+            z-index: 1;
+        }
+        .banner-content {
+            position: relative;
+            z-index: 2; /* Coloca o texto acima da sobreposição */
+        }
+
+
+        /* Estilos do Modal */
+        #presentationModal {
+            transition: opacity 0.3s ease;
+        }
+        /* Fundo escuro do modal */
+        #modalBackdrop {
+            transition: opacity 0.3s ease;
+        }
+        /* Animação de entrada do modal */
+        #modalContent {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-6 md:p-12">
+    <div class="container mx-auto max-w-5xl">
+        
+        <!-- Cabeçalho -->
+        <header class="banner-header text-center mb-12 py-16 px-6 rounded-lg shadow-lg" 
+                style="background-image: url('https://i.imgur.com/jp5F3RE.jpeg');">
+            
+            <div class="banner-content">
+                <p class="text-lg md:text-xl text-white mb-2" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                    Escola de Saúde Pública de Florianópolis
+                </p>
+
+                <h1 class="text-3xl md:text-5xl font-bold text-white mb-4" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                    Sistemas de Saúde Comparados
+                </h1>
+
+                
+                <p class="text-lg md:text-xl text-gray-100" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                    Curso de Especialização em Liderança e Gestão em Saúde
+                </p>
+            </div>
+        </header>
+
+        <!-- TEXTO ADICIONADO -->
+        <p class="text-lg text-gray-800 text-center max-w-3xl mx-auto mb-12">
+            Este conteúdo foi produzido pelos alunos como atividade das aulas sobre Organização de Sistemas de Saúde e Sistemas de Saúde Comparados.
+        </p>
+
+
+        <!-- Grade de Apresentações -->
+        <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <!-- Os cards serão gerados pelo JavaScript -->
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="text-center text-gray-500 mt-12">
+            <p>© 2025 - Escola de Saúde Pública de Florianópolis</p>
+        </footer>
+
+    </div>
+
+    <!-- Estrutura do Modal (inicialmente oculta) -->
+    <div id="presentationModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden opacity-0">
+        <!-- Fundo escuro -->
+        <div id="modalBackdrop" class="fixed inset-0 bg-black opacity-0"></div>
+        
+        <!-- Conteúdo do Modal -->
+        <div id="modalContent" class="bg-white rounded-lg shadow-2xl w-full max-w-6xl h-[90vh] z-10 transform scale-95">
+            <!-- Cabeçalho do Modal -->
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 id="modalTitle" class="text-xl font-semibold text-gray-800"></h3>
+                <div class="flex items-center space-x-4">
+                    <a id="modalNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="text-sm text-indigo-600 hover:text-indigo-800 font-medium">
+                        Abrir em nova aba
+                    </a>
+                    <button id="closeModalButton" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+                </div>
+            </div>
+            
+            <!-- Iframe para carregar a apresentação -->
+            <div class="w-full h-[calc(90vh-65px)] bg-gray-100 flex items-center justify-center">
+                <iframe id="modalIframe" src="" frameborder="0" class="w-full h-full" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true">
+                    Seu navegador não suporta iframes.
+                </iframe>
+                <!-- Link de Imagem (para casos especiais como Canadá) -->
+                <a id="modalImageLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full h-full flex items-center justify-center">
+                    <img id="modalImage" src="" alt="Apresentação" class="max-w-full max-h-full object-contain p-4">
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const presentations = [
+            { name: 'Alemanha', url: 'https://drive.google.com/file/d/1DKvYeToCbeuuwli7FdkWEZYI-Kb9kkEJ/view?usp=sharing', flagCode: 'DE' },
+            { name: 'Brasil', url: 'https://drive.google.com/file/d/1_BIRHbDfFbC1Va87rmj5RuaCr2yRthqK/view?usp=sharing', flagCode: 'BR' },
+            { name: 'Canadá', url: 'https://app.presentations.ai/view/m1OURAdyAw', type: 'image', imageUrl: 'https://i.imgur.com/9TGDYfX.png', flagCode: 'CA' },
+            { name: 'China', url: 'https://drive.google.com/file/d/1cMFjUl74wPZQQxw2VrgUbkRaqmp3bvcB/view?usp=sharing', flagCode: 'CN' },
+            { name: 'Cuba', url: 'https://drive.google.com/file/d/1Upjn6_GqBXNjv-Hu2M9dQ2zaLLGQpWHD/view?usp=sharing', flagCode: 'CU' },
+            { name: 'EUA', url: 'https://gamma.app/docs/Copy-of-Modelo-de-Saude-dos-Estados-Unidos--4twsp5wbuiny07e', flagCode: 'US' },
+            { name: 'Índia', url: 'https://drive.google.com/file/d/17fgnVO6nuQZjV47MB72MLpCg9kTtuGuy/view?usp=sharing', flagCode: 'IN' },
+            { name: 'Itália', url: 'https://drive.google.com/file/d/1H-H9M6QLLD-vm393HPkdJrYmkXHuayUZ/view?usp=sharing', flagCode: 'IT' },
+            { name: 'Japão', url: 'https://drive.google.com/file/d/1cBqKVK2uvB6BWvRKxcCdWnCiFCaQNgm0/view?usp=sharing', flagCode: 'JP' },
+            { name: 'Países Baixos', url: 'https://www.canva.com/design/DAG1tnXXptA/gUSDEW7Xu6Kg-oR2DSJfXw/edit?utm_content=DAG1tnXXptA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton', flagCode: 'NL' },
+            { name: 'Reino Unido', url: 'https://gamma.app/docs/Sistema-de-Saude-do-Reino-Unido-tca2xd55stup7eb', flagCode: 'GB' }
+        ];
+
+        // Função para criar um ícone de "globo" com as iniciais do país
+        // Esta função não é mais usada, pois foi substituída pela bandeira
+        /* function createGlobeIcon(name) {
+            let initials = name.substring(0, 2).toUpperCase();
+            if (name === "EUA") initials = "US";
+            if (name === "Países Baixos") initials = "NL";
+            if (name === "Reino Unido") initials = "UK";
+            
+            return `<div class="globe-icon mb-4">
+                        ${initials}
+                    </div>`;
+        }
+        */
+
+        // --- Lógica do Modal ---
+        const modal = document.getElementById('presentationModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalContent = document.getElementById('modalContent');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalIframe = document.getElementById('modalIframe');
+        const modalNewTabLink = document.getElementById('modalNewTabLink');
+        const closeModalButton = document.getElementById('closeModalButton');
+        const modalImageLink = document.getElementById('modalImageLink');
+        const modalImage = document.getElementById('modalImage');
+
+        function getEmbedUrl(url) {
+            // Google Slides (.google.com/presentation)
+            if (url.includes('docs.google.com/presentation')) {
+                return url.replace('/edit', '/embed').replace('/view', '/embed');
+            }
+            // Google Drive (.google.com/file)
+            if (url.includes('drive.google.com/file')) {
+                return url.replace('/view', '/preview');
+            }
+            // Gamma (.gamma.app/docs)
+            if (url.includes('gamma.app/docs')) {
+                return url.replace('/docs', '/embed');
+            }
+            // Canva (.canva.com/design) - Tentativa de embed
+            if (url.includes('canva.com/design') && url.includes('/edit')) {
+                 // Remove parâmetros de 'edit' e adiciona 'view?embed'
+                let baseUrl = url.split('?')[0];
+                return baseUrl.replace('/edit', '/view?embed');
+            }
+            // Presentations.ai (.presentations.ai/view)
+            if (url.includes('app.presentations.ai/view')) {
+                return url.replace('/view', '/embed');
+            }
+            // URL padrão (pode falhar)
+            return url;
+        }
+
+        function openModal(name, url) {
+            // Encontra o objeto da apresentação
+            const presentation = presentations.find(p => p.name === name);
+            if (!presentation) return; // Segurança
+
+            modalTitle.textContent = `Apresentação: ${name}`;
+
+            if (presentation.type === 'image') {
+                // --- Caso Especial: Imagem (Canadá) ---
+                
+                // Configura o link da imagem
+                modalImageLink.href = presentation.url;
+                modalImage.src = presentation.imageUrl;
+                
+                // Alterna a visibilidade
+                modalIframe.classList.add('hidden');
+                modalImageLink.classList.remove('hidden');
+                
+                // Limpa o iframe (boa prática)
+                modalIframe.src = '';
+
+                // Oculta o link "Abrir em nova aba" do cabeçalho, pois a imagem já faz isso
+                modalNewTabLink.classList.add('hidden');
+
+            } else {
+                // --- Caso Padrão: Iframe ---
+                const embedUrl = getEmbedUrl(url);
+                modalIframe.src = embedUrl;
+                modalNewTabLink.href = url; // Link original para nova aba
+
+                // Alterna a visibilidade
+                modalIframe.classList.remove('hidden');
+                modalImageLink.classList.add('hidden');
+
+                // Garante que o link do cabeçalho está visível
+                modalNewTabLink.classList.remove('hidden');
+
+                // Limpa a imagem (boa prática)
+                modalImage.src = '';
+                modalImageLink.href = '#';
+            }
+
+            // Exibe o modal com animação
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // Impede scroll da página
+            
+            // Força o navegador a aplicar as classes antes de animar
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalBackdrop.classList.remove('opacity-0');
+                modalBackdrop.classList.add('opacity-50');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            // Animação de saída
+            modal.classList.add('opacity-0');
+            modalBackdrop.classList.add('opacity-0');
+            modalBackdrop.classList.remove('opacity-50');
+            modalContent.classList.add('scale-95');
+            modalContent.classList.remove('scale-100');
+            
+            document.body.classList.remove('overflow-hidden');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                // Reseta o estado
+                modalIframe.src = '';
+                modalImage.src = '';
+                modalIframe.classList.remove('hidden');
+                modalImageLink.classList.add('hidden');
+                modalNewTabLink.classList.remove('hidden'); // Garante que o link do header volte
+            }, 300); // Tempo da transição
+        }
+
+        // Adiciona eventos de fechamento
+        closeModalButton.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', closeModal);
+        
+        // --- Geração dos Cards ---
+        const mainContainer = document.querySelector('main');
+
+        presentations.forEach(country => {
+            // URL da bandeira (usando um serviço gratuito, w320 é um bom tamanho)
+            const flagUrl = `https://flagcdn.com/w320/${country.flagCode.toLowerCase()}.png`;
+
+            // Agora o card é um <button> para acessibilidade
+            const cardHtml = `
+                <button 
+                   data-url="${country.url}"
+                   data-name="${country.name}"
+                   style="background-image: url('${flagUrl}');"
+                   class="card-link block p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 ease-in-out transform hover:-translate-y-1 border border-gray-100 text-left w-full">
+                    
+                    <!-- Conteúdo sobreposto (para ficar acima do filtro escuro) -->
+                    <div class="card-content">
+                        <!-- Nome do País -->
+                        <h2 class="text-2xl font-semibold text-white mb-1" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.7);">
+                            ${country.name}
+                        </h2>
+                        
+                        <!-- Link -->
+                        <p class="text-indigo-200 font-medium hover:text-white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                            Ver Apresentação <span>&rarr;</span>
+                        </p>
+                    </div>
+                </button>
+            `;
+            mainContainer.innerHTML += cardHtml;
+        });
+
+        // Adiciona o evento de clique a todos os cards
+        document.querySelectorAll('.card-link').forEach(card => {
+            card.addEventListener('click', () => {
+                const url = card.getAttribute('data-url');
+                const name = card.getAttribute('data-name');
+                openModal(name, url);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
+
